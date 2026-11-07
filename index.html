@@ -2637,6 +2637,128 @@ textarea {
         0 0 30px rgba(255, 20, 20, .72);
     }
   </style>
+
+<!-- APP #4 TEST: mobile award and official-result layout only.
+     Preserve desktop presentation, rendering code, and data logic. -->
+<style id="ronin-app4-mobile-card-proportions">
+@media (max-width: 700px) {
+  /* Keep the existing desktop-style award capsule in a readable compact row.
+     The dynamic award renderer writes desktop pixel sizes inline; these
+     rules alter only those mobile dimensions, not its data or markup. */
+  #majorAwards > div > div:first-child,
+  #specialAwards > div > div:first-child {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 140px !important;
+    height: auto !important;
+    gap: 9px !important;
+    padding: 15px 10px !important;
+  }
+  #majorAwards > div > div:first-child > div:first-child,
+  #specialAwards > div > div:first-child > div:first-child {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 45px !important;
+    font-size: 24px !important;
+  }
+  #majorAwards > div > div:first-child > div:nth-child(2),
+  #specialAwards > div > div:first-child > div:nth-child(2) {
+    flex: 1 1 auto !important;
+    min-width: 120px !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #majorAwards > div > div:first-child > div:nth-child(2) > div:first-child,
+  #specialAwards > div > div:first-child > div:nth-child(2) > div:first-child {
+    font-size: clamp(15px, 4.3vw, 19px) !important;
+    line-height: 1.22 !important;
+    letter-spacing: 0.25px !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #majorAwards > div > div:first-child > div:nth-child(2) strong,
+  #specialAwards > div > div:first-child > div:nth-child(2) > div:nth-child(2) {
+    font-size: clamp(14px, 4vw, 18px) !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #majorAwards > div > div:first-child > div:nth-child(2) > div:nth-child(2) {
+    grid-template-columns: auto minmax(0,1fr) !important;
+    gap: 5px 7px !important;
+  }
+  #majorAwards > div > div:first-child > div:nth-child(2) > div:nth-child(2) span {
+    font-size: 8px !important;
+    letter-spacing: 0 !important;
+  }
+  #majorAwards > div > div:first-child > div:last-child,
+  #specialAwards > div > div:first-child > div:last-child {
+    flex: 0 0 83px !important;
+    min-width: 83px !important;
+    max-width: 83px !important;
+    padding-left: 8px !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #majorAwards > div > div:first-child > div:last-child > div:nth-child(2) {
+    font-size: clamp(15px, 4.2vw, 21px) !important;
+    white-space: nowrap !important;
+  }
+  #majorAwards > div > div:first-child > div:last-child > div:first-child {
+    letter-spacing: 0.6px !important;
+  }
+
+  /* Restore a horizontal three-place arrangement for Official Results.
+     Allow horizontal swipe instead of shrinking text or stretching every
+     placement into an extremely tall stacked card. */
+  .ronin-official-category-body {
+    padding: 42px 12px 18px !important;
+    min-height: 0 !important;
+  }
+  .ronin-official-category-cards {
+    display: grid !important;
+    grid-template-columns: 210px 230px 210px !important;
+    align-items: end !important;
+    justify-content: start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 12px 2px 10px !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .ronin-official-place-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 290px !important;
+    min-height: 290px !important;
+    padding: 16px 10px 12px !important;
+    scroll-snap-align: start;
+  }
+  .ronin-official-place-card.gold {
+    height: 320px !important;
+    min-height: 320px !important;
+    transform: none !important;
+  }
+  .ronin-official-place-card.empty {
+    height: 230px !important;
+    min-height: 230px !important;
+  }
+  .ronin-official-place-entry,
+  .gold .ronin-official-place-entry {
+    font-size: clamp(22px, 6vw, 30px) !important;
+  }
+  .ronin-official-place-card .ronin-official-place-exhibitor-grid strong {
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+}
+</style>
+
 </head>
 
 <body>
