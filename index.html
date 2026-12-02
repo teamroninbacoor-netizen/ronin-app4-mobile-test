@@ -2759,6 +2759,30 @@ textarea {
 }
 </style>
 
+<!-- APP #4: Recent Winners mobile entry-number visibility only. -->
+<style id="ronin-recent-winners-mobile-entry-fit">
+@media (max-width: 700px) {
+  #recentWinners .recent-winner-card {
+    gap: clamp(6px, 2vw, 12px) !important;
+  }
+  #recentWinners .recent-winner-card > div:nth-child(2) {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+  #recentWinners .recent-winner-card > .winner-code {
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    width: auto !important;
+    padding-inline: clamp(7px, 2vw, 14px) !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    font-variant-numeric: tabular-nums;
+  }
+}
+</style>
+
 </head>
 
 <body>
