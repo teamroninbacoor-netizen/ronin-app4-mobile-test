@@ -4,7 +4,7 @@
   var pendingCount = 0;
   function callAPI(method, args, success, failure) {
     var url = String(window.RONIN_APP4_API_URL || '');
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) {
+    if (url !== 'https://ronin-public-api.teamroninbacoor.workers.dev/') {
       if (failure) failure(new Error('Test API URL not yet configured'));
       else console.warn('Test API URL not yet configured');
       return;
